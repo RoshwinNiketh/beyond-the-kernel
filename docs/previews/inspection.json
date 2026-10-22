@@ -1,0 +1,1543 @@
+{
+ "url": "http://127.0.0.1:3000",
+ "at": "2026-10-22T14:25:39.561Z",
+ "allow": [
+  "palette-purple"
+ ],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 7,
+   "filled": [
+    0.6,
+    0.83,
+    0.42,
+    0.64,
+    0.52,
+    0.72,
+    0.77
+   ],
+   "motion": {
+    "elements": 26,
+    "css": 25,
+    "transitions": 0,
+    "scripted": 1,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 5460,
+     "screens": 6.1,
+     "words": 485,
+     "img": 4,
+     "video": 0,
+     "canvas": 0,
+     "svg": 0,
+     "sections": 5,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 1,
+     "uiAbuse": false,
+     "realPictures": 4,
+     "videoCount": 0,
+     "uiPictures": 1,
+     "pictureSamples": [
+      "image?url=%2Fimages%2Fwoven-memory.jpg&w=640&q=7",
+      "image?url=%2Fimages%2Fdec-memory.png&w=640&q=75",
+      "image?url=%2Fimages%2Fapollo-memory.jpg&w=640&q=",
+      "image?url=%2Fimages%2Fcore-memory.jpg&w=384&q=75"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": []
+    },
+    "hero": {
+     "text": "BEYOND THE KERNEL",
+     "words": 3,
+     "chars": 17,
+     "lines": 2,
+     "size": 220.3,
+     "vw": 15.3,
+     "font": "sans",
+     "weight": 700,
+     "tracking": -0.075,
+     "leading": 0.81,
+     "upper": true,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.94,
+     "top": 282,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "BEYOND THE KERNEL",
+     "words": 3,
+     "lines": 2,
+     "size": 220.3,
+     "font": "sans"
+    },
+    "headings": [
+     {
+      "text": "bk",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "sans",
+      "weight": 700,
+      "tracking": -0.16,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.03,
+      "top": 32,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "BEYOND THE KERNEL",
+      "words": 3,
+      "chars": 17,
+      "lines": 2,
+      "size": 220.3,
+      "vw": 15.3,
+      "font": "sans",
+      "weight": 700,
+      "tracking": -0.075,
+      "leading": 0.81,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.94,
+      "top": 282,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Space is a decision.",
+      "words": 4,
+      "chars": 20,
+      "lines": 2,
+      "size": 69.1,
+      "vw": 4.8,
+      "font": "sans",
+      "weight": 500,
+      "tracking": -0.055,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.37,
+      "top": 1111,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Choose your territory.",
+      "words": 3,
+      "chars": 22,
+      "lines": 1,
+      "size": 69.1,
+      "vw": 4.8,
+      "font": "sans",
+      "weight": 500,
+      "tracking": -0.055,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.43,
+      "top": 1991,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Find your place.",
+      "words": 3,
+      "chars": 16,
+      "lines": 1,
+      "size": 69.1,
+      "vw": 4.8,
+      "font": "sans",
+      "weight": 500,
+      "tracking": -0.055,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.3,
+      "top": 3288,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Assemble.",
+      "words": 1,
+      "chars": 9,
+      "lines": 1,
+      "size": 51.8,
+      "vw": 3.6,
+      "font": "sans",
+      "weight": 500,
+      "tracking": -0.055,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.49,
+      "top": 3422,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Keep the key.",
+      "words": 3,
+      "chars": 13,
+      "lines": 1,
+      "size": 51.8,
+      "vw": 3.6,
+      "font": "sans",
+      "weight": 500,
+      "tracking": -0.055,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.49,
+      "top": 3589,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Make your move.",
+      "words": 3,
+      "chars": 15,
+      "lines": 1,
+      "size": 51.8,
+      "vw": 3.6,
+      "font": "sans",
+      "weight": 500,
+      "tracking": -0.055,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.49,
+      "top": 3756,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Before you begin.",
+      "words": 3,
+      "chars": 17,
+      "lines": 1,
+      "size": 69.1,
+      "vw": 4.8,
+      "font": "sans",
+      "weight": 500,
+      "tracking": -0.055,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.94,
+      "top": 4148,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Think below the surface.",
+      "words": 4,
+      "chars": 24,
+      "lines": 2,
+      "size": 69.1,
+      "vw": 4.8,
+      "font": "sans",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.45,
+      "top": 4853,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Beyond the Kernel",
+      "words": 3,
+      "chars": 17,
+      "lines": 1,
+      "size": 124.6,
+      "vw": 8.7,
+      "font": "sans",
+      "weight": 700,
+      "tracking": -0.065,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.94,
+      "top": 5304,
+      "tag": "p",
+      "kind": "statement"
+     }
+    ],
+    "headingSummary": {
+     "count": 11,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 2,
+     "centered": 0,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "sans",
+       "share": 1,
+       "mono": false
+      }
+     ],
+     "familyCount": 1,
+     "sizes": [
+      13,
+      14,
+      16,
+      20,
+      36,
+      52,
+      69,
+      125,
+      220
+     ],
+     "sizeCount": 9,
+     "notLoaded": [],
+     "body": {
+      "font": "sans",
+      "size": 16,
+      "leading": 1.55,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 9.6
+     },
+     "measureChars": 76,
+     "max": {
+      "size": 220.3,
+      "vw": 15.3,
+      "font": "sans",
+      "text": "Beyond"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0.01,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#080c16",
+     "bodyBgHsl": {
+      "h": 223,
+      "s": 0.47,
+      "l": 0.06
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#102d69",
+       "top": 806,
+       "hsl": {
+        "h": 220,
+        "s": 0.74,
+        "l": 0.24
+       }
+      },
+      {
+       "color": "#080c16",
+       "top": 918,
+       "hsl": {
+        "h": 223,
+        "s": 0.47,
+        "l": 0.06
+       }
+      },
+      {
+       "color": "#24133f",
+       "top": 3176,
+       "hsl": {
+        "h": 263,
+        "s": 0.54,
+        "l": 0.16
+       }
+      },
+      {
+       "color": "#111b2c",
+       "top": 4781,
+       "hsl": {
+        "h": 218,
+        "s": 0.44,
+        "l": 0.12
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#a9b6ce",
+       "share": 0.64
+      },
+      {
+       "color": "#edf2ff",
+       "share": 0.35
+      },
+      {
+       "color": "#080c16",
+       "share": 0.01
+      },
+      {
+       "color": "#87adff",
+       "share": 0
+      }
+     ],
+     "button": {
+      "bg": "#87adff",
+      "hsl": {
+       "h": 221,
+       "s": 1,
+       "l": 0.76
+      },
+      "fg": "#080c16"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 8,
+     "inHero": 3,
+     "radius": 0,
+     "height": 49,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to content",
+      "Register team",
+      "Register team ↗"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 4,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 5,
+     "fixed": false,
+     "height": 104,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "sans",
+     "sans fallback"
+    ]
+   },
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 6,
+   "filled": [
+    0.64,
+    0.7,
+    0.34,
+    0.68,
+    0.43,
+    0.76
+   ],
+   "motion": {
+    "elements": 26,
+    "css": 25,
+    "transitions": 0,
+    "scripted": 1,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 5420,
+     "screens": 5.3,
+     "words": 481,
+     "img": 4,
+     "video": 0,
+     "canvas": 0,
+     "svg": 0,
+     "sections": 5,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 1,
+     "uiAbuse": false,
+     "realPictures": 4,
+     "videoCount": 0,
+     "uiPictures": 1,
+     "pictureSamples": [
+      "image?url=%2Fimages%2Fwoven-memory.jpg&w=256&q=7",
+      "image?url=%2Fimages%2Fdec-memory.png&w=828&q=75",
+      "image?url=%2Fimages%2Fapollo-memory.jpg&w=256&q=",
+      "image?url=%2Fimages%2Fcore-memory.jpg&w=256&q=75"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": []
+    },
+    "hero": {
+     "text": "BEYOND THE KERNEL",
+     "words": 3,
+     "chars": 17,
+     "lines": 2,
+     "size": 117.5,
+     "vw": 15.3,
+     "font": "sans",
+     "weight": 700,
+     "tracking": -0.075,
+     "leading": 0.81,
+     "upper": true,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.94,
+     "top": 266,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "BEYOND THE KERNEL",
+     "words": 3,
+     "lines": 2,
+     "size": 117.5,
+     "font": "sans"
+    },
+    "headings": [
+     {
+      "text": "bk",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 36,
+      "vw": 4.7,
+      "font": "sans",
+      "weight": 700,
+      "tracking": -0.16,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.05,
+      "top": 32,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "BEYOND THE KERNEL",
+      "words": 3,
+      "chars": 17,
+      "lines": 2,
+      "size": 117.5,
+      "vw": 15.3,
+      "font": "sans",
+      "weight": 700,
+      "tracking": -0.075,
+      "leading": 0.81,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.94,
+      "top": 266,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Space is a decision.",
+      "words": 4,
+      "chars": 20,
+      "lines": 2,
+      "size": 36.9,
+      "vw": 4.8,
+      "font": "sans",
+      "weight": 500,
+      "tracking": -0.055,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.45,
+      "top": 696,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Choose your territory.",
+      "words": 3,
+      "chars": 22,
+      "lines": 1,
+      "size": 36.9,
+      "vw": 4.8,
+      "font": "sans",
+      "weight": 500,
+      "tracking": -0.055,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.43,
+      "top": 1973,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Find your place.",
+      "words": 3,
+      "chars": 16,
+      "lines": 1,
+      "size": 36.9,
+      "vw": 4.8,
+      "font": "sans",
+      "weight": 500,
+      "tracking": -0.055,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.3,
+      "top": 3592,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Assemble.",
+      "words": 1,
+      "chars": 9,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "sans",
+      "weight": 500,
+      "tracking": -0.055,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.47,
+      "top": 3693,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Keep the key.",
+      "words": 3,
+      "chars": 13,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "sans",
+      "weight": 500,
+      "tracking": -0.055,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.47,
+      "top": 3840,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Make your move.",
+      "words": 3,
+      "chars": 15,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "sans",
+      "weight": 500,
+      "tracking": -0.055,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.47,
+      "top": 3988,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Before you begin.",
+      "words": 3,
+      "chars": 17,
+      "lines": 1,
+      "size": 36.9,
+      "vw": 4.8,
+      "font": "sans",
+      "weight": 500,
+      "tracking": -0.055,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.94,
+      "top": 4312,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Think below the surface.",
+      "words": 4,
+      "chars": 24,
+      "lines": 2,
+      "size": 36.9,
+      "vw": 4.8,
+      "font": "sans",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.44,
+      "top": 4932,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Beyond the Kernel",
+      "words": 3,
+      "chars": 17,
+      "lines": 1,
+      "size": 66.4,
+      "vw": 8.6,
+      "font": "sans",
+      "weight": 700,
+      "tracking": -0.065,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.94,
+      "top": 5322,
+      "tag": "p",
+      "kind": "statement"
+     }
+    ],
+    "headingSummary": {
+     "count": 11,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 2,
+     "centered": 0,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "sans",
+       "share": 1,
+       "mono": false
+      }
+     ],
+     "familyCount": 1,
+     "sizes": [
+      13,
+      14,
+      16,
+      20,
+      32,
+      36,
+      37,
+      66,
+      118
+     ],
+     "sizeCount": 9,
+     "notLoaded": [],
+     "body": {
+      "font": "sans",
+      "size": 16,
+      "leading": 1.55,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 17.4
+     },
+     "measureChars": 76,
+     "max": {
+      "size": 117.5,
+      "vw": 15.3,
+      "font": "sans",
+      "text": "Beyond"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0.01,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#080c16",
+     "bodyBgHsl": {
+      "h": 223,
+      "s": 0.47,
+      "l": 0.06
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#102d69",
+       "top": 608,
+       "hsl": {
+        "h": 220,
+        "s": 0.74,
+        "l": 0.24
+       }
+      },
+      {
+       "color": "#080c16",
+       "top": 933,
+       "hsl": {
+        "h": 223,
+        "s": 0.47,
+        "l": 0.06
+       }
+      },
+      {
+       "color": "#24133f",
+       "top": 3491,
+       "hsl": {
+        "h": 263,
+        "s": 0.54,
+        "l": 0.16
+       }
+      },
+      {
+       "color": "#111b2c",
+       "top": 4860,
+       "hsl": {
+        "h": 218,
+        "s": 0.44,
+        "l": 0.12
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#a9b6ce",
+       "share": 0.64
+      },
+      {
+       "color": "#edf2ff",
+       "share": 0.35
+      },
+      {
+       "color": "#080c16",
+       "share": 0.01
+      },
+      {
+       "color": "#87adff",
+       "share": 0
+      }
+     ],
+     "button": {
+      "bg": "#87adff",
+      "hsl": {
+       "h": 221,
+       "s": 1,
+       "l": 0.76
+      },
+      "fg": "#080c16"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 8,
+     "inHero": 3,
+     "radius": 0,
+     "height": 44,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to content",
+      "Register team",
+      "Register team ↗"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 2,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 5,
+     "fixed": false,
+     "height": 104,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "sans",
+     "sans fallback"
+    ]
+   },
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 8,
+   "filled": [
+    0.49,
+    0.81,
+    0.7,
+    0.56,
+    0.59,
+    0.87,
+    0.85,
+    0.91
+   ],
+   "motion": {
+    "elements": 26,
+    "css": 25,
+    "transitions": 0,
+    "scripted": 1,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 6043,
+     "screens": 7.2,
+     "words": 481,
+     "img": 4,
+     "video": 0,
+     "canvas": 0,
+     "svg": 0,
+     "sections": 5,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 1,
+     "uiAbuse": false,
+     "realPictures": 3,
+     "videoCount": 0,
+     "uiPictures": 1,
+     "pictureSamples": [
+      "image?url=%2Fimages%2Fdec-memory.png&w=640&q=75",
+      "image?url=%2Fimages%2Fapollo-memory.jpg&w=640&q=",
+      "image?url=%2Fimages%2Fcore-memory.jpg&w=256&q=75"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": []
+    },
+    "hero": {
+     "text": "BEYOND THE KERNEL",
+     "words": 3,
+     "chars": 17,
+     "lines": 2,
+     "size": 58.5,
+     "vw": 15,
+     "font": "sans",
+     "weight": 700,
+     "tracking": -0.08,
+     "leading": 0.81,
+     "upper": true,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.9,
+     "top": 253,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "BEYOND THE KERNEL",
+     "words": 3,
+     "lines": 2,
+     "size": 58.5,
+     "font": "sans"
+    },
+    "headings": [
+     {
+      "text": "bk",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "sans",
+      "weight": 700,
+      "tracking": -0.16,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.09,
+      "top": 20,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "BEYOND THE KERNEL",
+      "words": 3,
+      "chars": 17,
+      "lines": 2,
+      "size": 58.5,
+      "vw": 15,
+      "font": "sans",
+      "weight": 700,
+      "tracking": -0.08,
+      "leading": 0.81,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 253,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Space is a decision.",
+      "words": 4,
+      "chars": 20,
+      "lines": 2,
+      "size": 48,
+      "vw": 12.3,
+      "font": "sans",
+      "weight": 500,
+      "tracking": -0.055,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 714,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Choose your territory.",
+      "words": 3,
+      "chars": 22,
+      "lines": 1,
+      "size": 36,
+      "vw": 9.2,
+      "font": "sans",
+      "weight": 500,
+      "tracking": -0.055,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.88,
+      "top": 1963,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Find your place.",
+      "words": 3,
+      "chars": 16,
+      "lines": 1,
+      "size": 36,
+      "vw": 9.2,
+      "font": "sans",
+      "weight": 500,
+      "tracking": -0.055,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.88,
+      "top": 3871,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Assemble.",
+      "words": 1,
+      "chars": 9,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "sans",
+      "weight": 500,
+      "tracking": -0.055,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 4374,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Keep the key.",
+      "words": 3,
+      "chars": 13,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "sans",
+      "weight": 500,
+      "tracking": -0.055,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 4522,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Make your move.",
+      "words": 3,
+      "chars": 15,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "sans",
+      "weight": 500,
+      "tracking": -0.055,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 4669,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Before you begin.",
+      "words": 3,
+      "chars": 17,
+      "lines": 1,
+      "size": 36,
+      "vw": 9.2,
+      "font": "sans",
+      "weight": 500,
+      "tracking": -0.055,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 4897,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Think below the surface.",
+      "words": 4,
+      "chars": 24,
+      "lines": 2,
+      "size": 36,
+      "vw": 9.2,
+      "font": "sans",
+      "weight": 400,
+      "tracking": -0.055,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 5467,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Beyond the Kernel",
+      "words": 3,
+      "chars": 17,
+      "lines": 1,
+      "size": 32.4,
+      "vw": 8.3,
+      "font": "sans",
+      "weight": 700,
+      "tracking": -0.065,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 5979,
+      "tag": "p",
+      "kind": "statement"
+     }
+    ],
+    "headingSummary": {
+     "count": 11,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 2,
+     "centered": 0,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "sans",
+       "share": 1,
+       "mono": false
+      }
+     ],
+     "familyCount": 1,
+     "sizes": [
+      13,
+      14,
+      16,
+      20,
+      32,
+      36,
+      48,
+      59
+     ],
+     "sizeCount": 8,
+     "notLoaded": [],
+     "body": {
+      "font": "sans",
+      "size": 16,
+      "leading": 1.55,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 17.4
+     },
+     "measureChars": 50,
+     "max": {
+      "size": 58.5,
+      "vw": 15,
+      "font": "sans",
+      "text": "Beyond"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0.01,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#080c16",
+     "bodyBgHsl": {
+      "h": 223,
+      "s": 0.47,
+      "l": 0.06
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#102d69",
+       "top": 650,
+       "hsl": {
+        "h": 220,
+        "s": 0.74,
+        "l": 0.24
+       }
+      },
+      {
+       "color": "#080c16",
+       "top": 1115,
+       "hsl": {
+        "h": 223,
+        "s": 0.47,
+        "l": 0.06
+       }
+      },
+      {
+       "color": "#24133f",
+       "top": 3807,
+       "hsl": {
+        "h": 263,
+        "s": 0.54,
+        "l": 0.16
+       }
+      },
+      {
+       "color": "#111b2c",
+       "top": 5419,
+       "hsl": {
+        "h": 218,
+        "s": 0.44,
+        "l": 0.12
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#a9b6ce",
+       "share": 0.64
+      },
+      {
+       "color": "#edf2ff",
+       "share": 0.35
+      },
+      {
+       "color": "#080c16",
+       "share": 0.01
+      },
+      {
+       "color": "#87adff",
+       "share": 0
+      }
+     ],
+     "button": {
+      "bg": "#87adff",
+      "hsl": {
+       "h": 221,
+       "s": 1,
+       "l": 0.76
+      },
+      "fg": "#080c16"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 8,
+     "inHero": 3,
+     "radius": 0,
+     "height": 44,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to content",
+      "Register team",
+      "Register team ↗"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 2,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 5,
+     "fixed": false,
+     "height": 139,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "sans",
+     "sans fallback"
+    ]
+   },
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "G:\\Career Projects\\Kernel Ops\\beyond-the-kernel\\.taste-skill\\inspect\\desktop-fold.jpg",
+   "pages": [
+    "G:\\Career Projects\\Kernel Ops\\beyond-the-kernel\\.taste-skill\\inspect\\desktop-page-01.jpg",
+    "G:\\Career Projects\\Kernel Ops\\beyond-the-kernel\\.taste-skill\\inspect\\desktop-page-02.jpg"
+   ]
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "G:\\Career Projects\\Kernel Ops\\beyond-the-kernel\\.taste-skill\\inspect\\tablet-fold.jpg",
+   "pages": [
+    "G:\\Career Projects\\Kernel Ops\\beyond-the-kernel\\.taste-skill\\inspect\\tablet-page-01.jpg"
+   ]
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "G:\\Career Projects\\Kernel Ops\\beyond-the-kernel\\.taste-skill\\inspect\\mobile-fold.jpg",
+   "pages": [
+    "G:\\Career Projects\\Kernel Ops\\beyond-the-kernel\\.taste-skill\\inspect\\mobile-page-01.jpg"
+   ]
+  }
+ ]
+}

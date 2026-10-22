@@ -1,0 +1,154 @@
+[
+  {
+    "id": "main-memory",
+    "title": "Main Memory and Allocation",
+    "category": "Memory",
+    "coverage": [
+      "Main memory",
+      "Swapping",
+      "Contiguous memory allocation",
+      "Allocating kernel memory"
+    ],
+    "weightage": 3,
+    "max_teams": 1,
+    "display_order": 1
+  },
+  {
+    "id": "paging",
+    "title": "Paging and Segmentation",
+    "category": "Memory",
+    "coverage": ["Segmentation", "Paging", "Structure of the page table"],
+    "weightage": 3,
+    "max_teams": 1,
+    "display_order": 2
+  },
+  {
+    "id": "virtual-memory",
+    "title": "Virtual Memory Techniques",
+    "category": "Memory",
+    "coverage": [
+      "Virtual memory introduction",
+      "Demand paging",
+      "Copy-on-write",
+      "Memory-mapped files"
+    ],
+    "weightage": 3,
+    "max_teams": 1,
+    "display_order": 3
+  },
+  {
+    "id": "page-replacement",
+    "title": "Page Replacement and Thrashing",
+    "category": "Memory",
+    "coverage": ["Page replacement", "Allocation of frames", "Thrashing"],
+    "weightage": 3,
+    "max_teams": 1,
+    "display_order": 4
+  },
+  {
+    "id": "disk-management",
+    "title": "Disk Organization, Scheduling and Management",
+    "category": "Storage",
+    "coverage": [
+      "Disk structure",
+      "Disk attachment",
+      "Disk scheduling",
+      "Disk management",
+      "Swap-space management"
+    ],
+    "weightage": 3,
+    "max_teams": 1,
+    "display_order": 5
+  },
+  {
+    "id": "raid",
+    "title": "RAID and Storage Reliability",
+    "category": "Storage",
+    "coverage": [
+      "RAID structure",
+      "RAID levels",
+      "Redundancy",
+      "Performance and reliability tradeoffs"
+    ],
+    "weightage": 2,
+    "max_teams": 1,
+    "display_order": 6
+  },
+  {
+    "id": "file-systems",
+    "title": "File-System Interface and Organization",
+    "category": "Storage",
+    "coverage": [
+      "File concept",
+      "Access methods",
+      "Directory and disk structure",
+      "File-system mounting",
+      "File sharing",
+      "Protection"
+    ],
+    "weightage": 3,
+    "max_teams": 1,
+    "display_order": 7
+  },
+  {
+    "id": "protection",
+    "title": "Protection Principles and Domains",
+    "category": "Security",
+    "coverage": [
+      "Goals of protection",
+      "Principles of protection",
+      "Domain of protection"
+    ],
+    "weightage": 2,
+    "max_teams": 1,
+    "display_order": 8
+  },
+  {
+    "id": "access-control",
+    "title": "Access Matrices and Access Control",
+    "category": "Security",
+    "coverage": [
+      "Access matrix",
+      "Implementation of the access matrix",
+      "Access control",
+      "Revocation of access rights"
+    ],
+    "weightage": 3,
+    "max_teams": 1,
+    "display_order": 9
+  },
+  {
+    "id": "capabilities",
+    "title": "Capability-Based and Language-Based Protection",
+    "category": "Security",
+    "coverage": ["Capability-based systems", "Language-based protection"],
+    "weightage": 2,
+    "max_teams": 1,
+    "display_order": 10
+  },
+  {
+    "id": "security-threats",
+    "title": "Security Threats and Defenses",
+    "category": "Security",
+    "coverage": [
+      "The security problem",
+      "Program threats",
+      "System and network threats",
+      "Implementing security defenses",
+      "Firewalling to protect systems and networks",
+      "Computer-security classifications"
+    ],
+    "weightage": 3,
+    "max_teams": 1,
+    "display_order": 11
+  },
+  {
+    "id": "cryptography",
+    "title": "Cryptography and User Authentication",
+    "category": "Security",
+    "coverage": ["Cryptography as a security tool", "User authentication"],
+    "weightage": 3,
+    "max_teams": 1,
+    "display_order": 12
+  }
+]

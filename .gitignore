@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+.vercel/
+*.tsbuildinfo
+test-results/
+.taste-skill/inspect/
+coverage/
+*.log
+.local-db/
+next-env.d.ts
+assets/*
+!assets/credits.json

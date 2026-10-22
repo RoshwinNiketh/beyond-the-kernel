@@ -79,4 +79,4 @@ You do not need Supabase Auth redirect URLs, an email provider or a public API k
 - Set `selection_enabled=false` and confirm existing topics remain saved while new selections stop.
 - Test the site on a phone. Confirm no team names, member names, register numbers or keys appear publicly.
 
-After changing Vercel environment variables, redeploy. After changing Supabase settings or topic capacity, wait up to 15 seconds or refresh the page.
+After changing Vercel environment variables, redeploy. After changing Supabase settings or topic capacity, refresh the page to load the changes. The site does not poll the backend. The countdown advances locally, and the server still enforces the current opening time and capacity when a team submits a selection.

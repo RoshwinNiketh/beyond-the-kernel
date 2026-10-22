@@ -8,13 +8,15 @@ Checked locally on 22 October 2026.
 | TypeScript                     | Pass                                                               |
 | ESLint                         | Pass, no warnings                                                  |
 | Prettier                       | Pass                                                               |
-| Unit tests                     | 6 pass                                                             |
+| Unit tests                     | 7 pass, including editable registration during a backend outage    |
 | Database integration tests     | 9 pass, executing the actual production SQL in embedded PostgreSQL |
 | Local HTTP checks              | 23 pass                                                            |
 | Unconfigured production checks | 5 pass                                                             |
 | Taste source lint              | No failures; countdown zero-padding is intentional                 |
 | Taste browser inspector        | No failures at 1440, 768 and 390px; one footage warning retained   |
 | Production dependency audit    | No vulnerabilities                                                 |
+
+The registration fix was browser-tested on an isolated server with backend credentials overridden to empty. All three inputs accepted typing while the service was unavailable. The topic-registration page generated no further requests during an idle interval exceeding 20 seconds after its initial session check. Manual refresh still fetches the current page. Background polling, focus/reconnect refreshes and route prefetching are removed. The countdown uses a local timer; current database timing/capacity checks still run when a selection is submitted. The user's `.env.local` was neither opened nor edited.
 
 The database checks exercise competing calls, capacity edits, opening-time enforcement, atomic switching, duplicate registration rollback and private-role access. Embedded PostgreSQL serializes requests through one connection; hosted multi-connection behavior still needs the pre-launch smoke test in SETUP.md. SQL transaction locks protect the production allocation path.
 

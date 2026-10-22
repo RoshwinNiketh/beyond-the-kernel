@@ -2,36 +2,20 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import type { Catalog, Category, Topic } from "@/lib/types";
 import { selectionState } from "@/lib/validation";
 
 export function useCatalog(initial: Catalog) {
-  const [catalog, setCatalog] = useState(initial);
-  const [stale, setStale] = useState(false);
-  const refresh = useCallback(async () => {
-    try {
-      const response = await fetch("/api/catalog", { cache: "no-store" });
-      if (!response.ok) throw new Error();
-      const next: Catalog = await response.json();
-      setCatalog(next);
-      setStale(next.source === "unavailable");
-    } catch {
-      setStale(true);
-    }
-  }, []);
-  useEffect(() => {
-    const interval = setInterval(() => {
-      if (document.visibilityState === "visible") void refresh();
-    }, 15000);
-    window.addEventListener("focus", refresh);
-    window.addEventListener("online", refresh);
-    return () => {
-      clearInterval(interval);
-      window.removeEventListener("focus", refresh);
-      window.removeEventListener("online", refresh);
-    };
-  }, [refresh]);
-  return { catalog, stale, refresh };
+  const router = useRouter();
+  // Catalog and schedule are fetched by the page's server component only.
+  // No polling, focus listeners, reconnect listeners or mount-time refetch.
+  const refresh = useCallback(() => router.refresh(), [router]);
+  return {
+    catalog: initial,
+    stale: initial.source === "unavailable",
+    refresh,
+  };
 }
 
 export function useSelectionClock(catalog: Catalog) {
@@ -159,7 +143,7 @@ export function SlotCount({ topic }: { topic: Topic }) {
       </strong>
       <small>
         {topic.occupied === null
-          ? "Updating"
+          ? "Unavailable"
           : full
             ? "Full"
             : "teams registered"}
@@ -263,11 +247,11 @@ export function TopicExplorer({
       <div className="list-foot">
         <p>
           {stale
-            ? "Live updates unavailable. Counts may be out of date."
-            : "Counts refresh every 15 seconds. Full topics remain in this guide."}
+            ? "Counts are unavailable. Refresh the page to try again."
+            : "Counts were loaded with this page. Refresh to check availability."}
         </p>
         {compact ? (
-          <Link href="/topics" className="text-link">
+          <Link prefetch={false} href="/topics" className="text-link">
             View all 12 topics
           </Link>
         ) : (

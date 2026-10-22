@@ -101,7 +101,7 @@ export function RegisterForm({ source }: { source: Catalog["source"] }) {
           Only share this key with your teammates. If you lose it, contact the
           organizer.
         </p>
-        <Link className="text-link" href="/register-topic">
+        <Link prefetch={false} className="text-link" href="/register-topic">
           Continue to topic registration
         </Link>
       </div>
@@ -110,7 +110,7 @@ export function RegisterForm({ source }: { source: Catalog["source"] }) {
     <>
       <SourceNotice source={source} />
       <form onSubmit={submit} className="registration-form">
-        <fieldset disabled={busy || source === "unavailable"}>
+        <fieldset disabled={busy}>
           <legend className="sr-only">Team registration</legend>
           <label className="field team-name-field">
             Team name

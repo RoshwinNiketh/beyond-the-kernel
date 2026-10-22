@@ -7,7 +7,12 @@ export function Header() {
   const path = usePathname();
   return (
     <header className="site-header">
-      <Link href="/" className="wordmark" aria-label="Beyond the Kernel home">
+      <Link
+        prefetch={false}
+        href="/"
+        className="wordmark"
+        aria-label="Beyond the Kernel home"
+      >
         <span className="brand-mark" aria-hidden="true">
           bk
         </span>
@@ -18,22 +23,29 @@ export function Header() {
         </span>
       </Link>
       <nav aria-label="Main navigation">
-        <Link href="/" aria-current={path === "/" ? "page" : undefined}>
+        <Link
+          prefetch={false}
+          href="/"
+          aria-current={path === "/" ? "page" : undefined}
+        >
           Home
         </Link>
         <Link
+          prefetch={false}
           href="/topics"
           aria-current={path === "/topics" ? "page" : undefined}
         >
           All topics
         </Link>
         <Link
+          prefetch={false}
           href="/register-topic"
           aria-current={path === "/register-topic" ? "page" : undefined}
         >
           Register topic
         </Link>
         <Link
+          prefetch={false}
           href="/register"
           className="nav-action"
           aria-current={path === "/register" ? "page" : undefined}
@@ -62,9 +74,15 @@ export function Footer() {
           </p>
         </div>
         <div className="footer-links">
-          <Link href="/register">Register your team</Link>
-          <Link href="/topics">Explore all 12 topics</Link>
-          <Link href="/register-topic">Choose your topic</Link>
+          <Link prefetch={false} href="/register">
+            Register your team
+          </Link>
+          <Link prefetch={false} href="/topics">
+            Explore all 12 topics
+          </Link>
+          <Link prefetch={false} href="/register-topic">
+            Choose your topic
+          </Link>
         </div>
         <div className="footer-bottom">
           <span>Beyond the Kernel</span>

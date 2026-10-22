@@ -34,7 +34,7 @@ export default async function Topics() {
       <TopicExplorer initial={catalog} />
       <div className="page-close">
         <p>Found your topic?</p>
-        <Link href="/register-topic" className="button">
+        <Link prefetch={false} href="/register-topic" className="button">
           Register topic
         </Link>
       </div>

@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { getCatalog } from "@/lib/database";
+import { configured, localMode } from "@/lib/database";
 import { RegisterForm } from "@/components/register-form";
 export const metadata: Metadata = { title: "Register Team" };
 export const dynamic = "force-dynamic";
 export default async function Register() {
-  const catalog = await getCatalog();
+  // Typing team details must not depend on fetching unrelated topics/settings.
+  const source = localMode()
+    ? "local"
+    : configured()
+      ? "supabase"
+      : "unavailable";
   return (
     <main id="main" className="inner-main">
       <div className="page-intro">
@@ -44,7 +49,7 @@ export default async function Register() {
           />
         </aside>
         <div>
-          <RegisterForm source={catalog.source} />
+          <RegisterForm source={source} />
         </div>
       </div>
     </main>

@@ -19,7 +19,7 @@ export default async function Home() {
             Build a team. Go beneath the interface.
           </p>
           <div data-reveal>
-            <Link href="/register" className="button">
+            <Link prefetch={false} href="/register" className="button">
               Register team <span aria-hidden="true">↗</span>
             </Link>
           </div>
@@ -67,7 +67,12 @@ export default async function Home() {
             Meet fragmentation. Try contiguous allocation, then switch to
             paging. Same memory. A different decision.
           </p>
-          <Link data-reveal className="text-link" href="/topics">
+          <Link
+            prefetch={false}
+            data-reveal
+            className="text-link"
+            href="/topics"
+          >
             This is one of your twelve topics.
           </Link>
           <small>This experiment is separate from team registration.</small>
@@ -99,7 +104,11 @@ export default async function Home() {
               Twelve topics, drawn from Units 4 and 5. Find the one you want to
               understand well enough to explain.
             </p>
-            <Link href="/topics" className="button secondary-button">
+            <Link
+              prefetch={false}
+              href="/topics"
+              className="button secondary-button"
+            >
               Explore all topics
             </Link>
           </figure>

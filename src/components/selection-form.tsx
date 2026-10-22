@@ -59,7 +59,6 @@ export function SelectionForm({ initial }: { initial: Catalog }) {
       if (!response.ok) throw new Error(data.error);
       setTeam(data.team);
       setKey("");
-      await refresh();
     } catch (e) {
       setError(
         e instanceof Error ? e.message : "Could not sign in. Please try again.",
@@ -113,7 +112,7 @@ export function SelectionForm({ initial }: { initial: Catalog }) {
           : "Could not reserve the topic. Please try again.",
       );
     } finally {
-      await refresh();
+      refresh();
       setBusy(false);
     }
   }
@@ -170,7 +169,10 @@ export function SelectionForm({ initial }: { initial: Catalog }) {
           <p className="form-note">
             Lost your key? Ask the organizer.
             <br />
-            New here? <Link href="/register">Register your team first.</Link>
+            New here?{" "}
+            <Link prefetch={false} href="/register">
+              Register your team first.
+            </Link>
           </p>
         </div>
       ) : (
@@ -283,8 +285,7 @@ export function SelectionForm({ initial }: { initial: Catalog }) {
           )}
           {stale && (
             <p className="form-note" role="status">
-              Live updates are unavailable. Availability will be checked again
-              when you confirm.
+              Counts are unavailable. Refresh the page to try again.
             </p>
           )}
         </>

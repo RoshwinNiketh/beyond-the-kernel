@@ -31,6 +31,45 @@ test("production SQL registration, allocation, capacity, timing and privacy", as
   }
   const a = await register("Page People", "ABCD2345", "RA001");
   const b = await register("Disk People", "BCDE3456", "RA002");
+  await db.exec(
+    await readFile(
+      "supabase/migrations/202610230001_members_team_name.sql",
+      "utf8",
+    ),
+  );
+  await t.test(
+    "member team names backfill and follow inserts, renames and moves",
+    async () => {
+      const name = async (reg: string) =>
+        (
+          await db.query<{ team_name: string }>(
+            "select team_name from public.members where register_number=$1",
+            [reg],
+          )
+        ).rows[0].team_name;
+      assert.equal(await name("RA001"), "Page People");
+      const sample = await register("Name Sync", "DEFG5678", "SYNC001");
+      assert.equal(await name("SYNC001"), "Name Sync");
+      await db.query(
+        "update public.teams set team_name='Renamed Team' where id=$1",
+        [sample.id],
+      );
+      assert.equal(await name("SYNC001"), "Renamed Team");
+      await db.query(
+        "update public.members set team_name='Wrong Name' where register_number='SYNC001'",
+      );
+      assert.equal(await name("SYNC001"), "Renamed Team");
+      await db.query(
+        "update public.members set team_id=$1,position=2 where register_number='SYNC001'",
+        [b.id],
+      );
+      assert.equal(await name("SYNC001"), "Disk People");
+      await db.query(
+        "delete from public.members where register_number='SYNC001'",
+      );
+      await db.query("delete from public.teams where id=$1", [sample.id]);
+    },
+  );
   await t.test("normal registration, leader and readable key", async () => {
     const { rows } = await db.query(
       "select team_name,team_key,leader_name,leader_register_number from public.teams where id=$1",

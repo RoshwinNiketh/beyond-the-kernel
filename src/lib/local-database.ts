@@ -35,6 +35,20 @@ async function connect() {
           await readFile(path.join(process.cwd(), "supabase/seed.sql"), "utf8"),
         );
       }
+      const columns = await db.query<{ exists: boolean }>(
+        "select exists(select 1 from information_schema.columns where table_schema='public' and table_name='members' and column_name='team_name')",
+      );
+      if (!columns.rows[0].exists) {
+        await db.exec(
+          await readFile(
+            path.join(
+              process.cwd(),
+              "supabase/migrations/202610230001_members_team_name.sql",
+            ),
+            "utf8",
+          ),
+        );
+      }
       return db;
     })();
   return holder.kernelLocalDb;

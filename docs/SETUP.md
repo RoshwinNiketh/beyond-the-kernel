@@ -4,7 +4,7 @@
 
 1. Sign in to Supabase and create a new project named **Beyond the Kernel** in your organization. Choose a region close to your class and keep the database password in your password manager.
 2. Once ready, open **SQL Editor**. Paste and run the complete contents of `supabase/migrations/202610220001_initial.sql` once.
-3. In another query, run `supabase/seed.sql`. It adds all 12 topics with capacity one. Rerunning the seed preserves later organizer edits.
+3. Run `supabase/migrations/202610230001_members_team_name.sql` once, then run `supabase/seed.sql` in another query. The seed adds all 12 topics with capacity one. Rerunning the seed preserves later organizer edits.
 4. In **Table Editor**, verify `topics` has 12 rows and `event_settings` has one row. Its opening time starts empty; selection remains locked.
 
 Every application table has Row Level Security enabled. There are no public read or write policies. The application calls functions on the server with a Supabase secret key. Do not grant anonymous access to `teams`, `members`, `request_limits`, or the registration/authentication functions.
@@ -55,7 +55,9 @@ In **Table Editor → topics**, edit `max_teams` to **1 or 2** for each topic. S
 
 In **teams**, use `team_name`, `team_key`, `leader_name`, `leader_register_number`, and `topic_id`. Reorder visible columns in the dashboard if desired. The key is deliberately readable here for organizer recovery. Each team can choose or change exactly one topic.
 
-The **members** table stores every member, with `position=1` denoting the leader. These private records are never returned by the public catalog API.
+The **members** table stores every member, with `position=1` denoting the leader. Its `team_name` column fills automatically and follows team renames; edit the canonical name in **teams**. These private records are never returned by the public catalog API.
+
+The **request_limits** table tracks hashed request buckets, window start times and attempt counts to limit registration (30/10 minutes), login (60/15 minutes) and topic selection (120/10 minutes). It stores no raw IP addresses. Counters reset when their window expires; entries older than one day are removed during subsequent attempts. Page views and countdowns do not update it.
 
 ## Deploy on Vercel
 

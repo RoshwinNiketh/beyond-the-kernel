@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
-    "test:db": "tsx --test tests/database.integration.ts",
+    "test:db": "tsx --test tests/database.integration.ts tests/case-studies.integration.ts",
     "format": "prettier --write src tests scripts docs README.md *.json *.ts *.mjs",
     "format:check": "prettier --check src tests scripts docs README.md *.json *.ts *.mjs"
   },

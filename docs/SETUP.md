@@ -5,9 +5,22 @@
 1. Sign in to Supabase and create a new project named **Beyond the Kernel** in your organization. Choose a region close to your class and keep the database password in your password manager.
 2. Once ready, open **SQL Editor**. Paste and run the complete contents of `supabase/migrations/202610220001_initial.sql` once.
 3. Run `supabase/migrations/202610230001_members_team_name.sql` once, then run `supabase/seed.sql` in another query. The seed adds all 12 topics with capacity one. Rerunning the seed preserves later organizer edits.
-4. In **Table Editor**, verify `topics` has 12 rows and `event_settings` has one row. Its opening time starts empty; selection remains locked.
+4. Run `supabase/migrations/202611110001_case_studies.sql` in the same project before deploying the case-study page. This adds only the independent registry and its functions; it does not change existing registrations or selection settings.
+5. In **Table Editor**, verify `topics` has 12 rows and `event_settings` has one row. Its opening time starts empty; team selection remains locked. `case_study_registrations` starts empty and accepts individual registrations immediately.
 
 Every application table has Row Level Security enabled. There are no public read or write policies. The application calls functions on the server with a Supabase secret key. Do not grant anonymous access to `teams`, `members`, `request_limits`, or the registration/authentication functions.
+
+The case-study API deliberately exposes only register number, name and topic through the server. Do not grant anonymous direct table or RPC access to the registry. No extra environment variables are needed.
+
+## Individual case-study registry
+
+Open `/case-studies`. Students type their own specific case title, name and register number. Each register number and normalized topic title can appear once. Punctuation, case and repeated whitespace do not make a title distinct. Similar-wording warnings are advisory; conceptual overlap still needs student/teacher judgment.
+
+Use **Table Editor → case_study_registrations** to correct or delete an entry. Edit `register_number`, `name` and `topic`; leave the generated `topic_key` alone. The database normalizes edits and rejects duplicate register numbers or titles. Students refresh the registry to see your corrections. The activity has no opening/closing switch or deadline and does not inherit `event_settings`.
+
+`GET /api/case-studies` returns `{ registrations, source }`, where each registration contains only `register_number`, `name` and `topic`. An unavailable service returns HTTP 503 with `registrations: null`, `source: "unavailable"` and an error. `POST /api/case-studies` accepts the three fields and returns `{ registration }` with HTTP 201. Validation/conflict/rate-limit/service errors return 400/409/429/503. Writes use a separate hashed rate-limit bucket allowing 30 attempts per 10 minutes per public IP, independent of team activity limits.
+
+The page fetches on entry, after successful registration, after a duplicate conflict, or when **Refresh registrations** is used. It does not poll or refresh when the tab gains focus. Network failures preserve form details and any last loaded registry; a successful write remains confirmed even if the subsequent list refresh fails.
 
 ## Configure and try the real backend locally
 
@@ -79,6 +92,8 @@ You do not need Supabase Auth redirect URLs, an email provider or a public API k
 - Change a capacity to two, verify 1/2, and register the second selection to reach 2/2.
 - Switch topics and confirm the old slot is released. A failed switch should retain the previous topic.
 - Set `selection_enabled=false` and confirm existing topics remain saved while new selections stop.
-- Test the site on a phone. Confirm no team names, member names, register numbers or keys appear publicly.
+- Test the site on a phone. Confirm no team names, team-member details or keys appear in team activity pages or catalog responses.
+- Register an individual case study and confirm only its register number, name and topic appear publicly. Try duplicate register numbers and equivalent titles, sort each column both ways, search all fields and manually refresh after another registration.
+- Correct a case-study topic in Supabase, refresh the page, and confirm the change. Verify conflicting corrections are rejected.
 
 After changing Vercel environment variables, redeploy. After changing Supabase settings or topic capacity, refresh the page to load the changes. The site does not poll the backend. The countdown advances locally, and the server still enforces the current opening time and capacity when a team submits a selection.

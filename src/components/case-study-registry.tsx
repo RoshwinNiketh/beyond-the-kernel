@@ -293,7 +293,7 @@ export function CaseStudyRegistryView({
       >
         <div className="case-registry-heading">
           <div>
-            <h2 id="case-registry-title">Already claimed.</h2>
+            <h2 id="case-registry-title">Registered case studies</h2>
             <p>
               {registry.registrations === null
                 ? "Registration count unavailable"

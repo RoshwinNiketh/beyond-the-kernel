@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getCaseStudyRegistry } from "@/lib/database";
 import { CaseStudyRegistryView } from "@/components/case-study-registry";
+import { PageTrail } from "@/components/page-trail";
 
 export const metadata: Metadata = {
   title: "OS Security Case Studies",
@@ -13,6 +14,7 @@ export default async function CaseStudies() {
   const registry = await getCaseStudyRegistry();
   return (
     <main id="main" className="inner-main case-main">
+      <PageTrail current="Case studies" />
       <header className="case-intro">
         <h1>
           Your case.

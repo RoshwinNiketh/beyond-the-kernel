@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { configured, localMode } from "@/lib/database";
 import { RegisterForm } from "@/components/register-form";
+import { PageTrail } from "@/components/page-trail";
 export const metadata: Metadata = { title: "Register Team" };
 export const dynamic = "force-dynamic";
 export default async function Register() {
@@ -13,6 +14,7 @@ export default async function Register() {
       : "unavailable";
   return (
     <main id="main" className="inner-main">
+      <PageTrail current="Register team" />
       <div className="page-intro">
         <h1>Assemble your team</h1>
         <p>
@@ -21,13 +23,12 @@ export default async function Register() {
         </p>
       </div>
       <div className="form-layout">
+        <div>
+          <RegisterForm source={source} />
+        </div>
         <aside className="registration-aside">
           <div className="aside-slip">
-            <h2>
-              A place for
-              <br />
-              every member
-            </h2>
+            <h2>A place for every member</h2>
             <p>
               1–5 members per team.
               <br />
@@ -42,15 +43,13 @@ export default async function Register() {
           </div>
           <Image
             src="/images/core-memory.jpg"
+            loading="eager"
             alt="Copper wiring threaded through a historic computer memory board"
             width={1920}
             height={1280}
-            sizes="(max-width: 700px) 100vw, 30vw"
+            sizes="(max-width: 540px) 100vw, (max-width: 800px) 45vw, 35vw"
           />
         </aside>
-        <div>
-          <RegisterForm source={source} />
-        </div>
       </div>
     </main>
   );

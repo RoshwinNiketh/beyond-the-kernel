@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-11T19:23:04.207Z",
+  "title": "Design System: Beyond the Kernel — frontend trial",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Action blue"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Slate ink"
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Cool background"
+      },
+      "supporting": {
+        "role": "secondary",
+        "displayName": "Supporting teal"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Home title",
+        "purpose": "The activity name on the home page."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading, instructions, and forms."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "arrival",
+        "value": "0.5s cubic-bezier(.16,1,.3,1)",
+        "purpose": "Home title, 8px vertical arrival from a visible default."
+      },
+      {
+        "name": "control",
+        "value": "0.18s ease",
+        "purpose": "Button feedback; disabled under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-desktop",
+        "value": "1050px"
+      },
+      {
+        "name": "stacked",
+        "value": "800px"
+      },
+      {
+        "name": "mobile",
+        "value": "540px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The primary action for the current task.",
+      "html": "<button class=\"ds-primary\">Register team</button>",
+      "css": ".ds-primary{font:500 15px/1.5 var(--font-sans,Arial,sans-serif);background:var(--accent,#175cd3);color:white;border:0;border-radius:7px;padding:12px 20px;min-height:48px;cursor:pointer;transition:background .18s ease,transform .18s ease}.ds-primary:hover{background:#1049ad}.ds-primary:active{transform:translateY(1px)}.ds-primary:focus-visible{outline:3px solid #175cd3;outline-offset:4px}.ds-primary:disabled{opacity:.55;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-primary{transition:none}}"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A supporting action such as refreshing registrations.",
+      "html": "<button class=\"ds-secondary\">Refresh registrations</button>",
+      "css": ".ds-secondary{font:500 15px/1.5 var(--font-sans,Arial,sans-serif);background:var(--surface-raised,#e9edf2);color:var(--ink,#182733);border:0;border-radius:7px;padding:12px 20px;min-height:48px;cursor:pointer}.ds-secondary:hover{background:#dbe4ed}.ds-secondary:focus-visible{outline:3px solid #175cd3;outline-offset:4px}.ds-secondary:disabled{opacity:.55;cursor:not-allowed}"
+    },
+    {
+      "name": "Text field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Visible labels and input borders for form entry.",
+      "html": "<label class=\"ds-field\">Team name<input placeholder=\"A name worth remembering\" /></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:8px;font:500 14px/1.6 var(--font-sans,Arial,sans-serif);color:var(--ink,#182733)}.ds-field input{font:400 16px/1.5 var(--font-sans,Arial,sans-serif);padding:12px 14px;border:1px solid #83919e;border-radius:7px;min-height:48px;box-sizing:border-box;color:#182733;background:white;caret-color:#175cd3}.ds-field input::placeholder{color:#5e6b78;opacity:1}.ds-field input:hover{border-color:#566979}.ds-field input:focus-visible{outline:2px solid #175cd3;outline-offset:2px;border-color:#175cd3}"
+    },
+    {
+      "name": "Category filter",
+      "kind": "chip",
+      "description": "A pressed button identifies the current topic category.",
+      "html": "<div class=\"ds-filters\" role=\"group\" aria-label=\"Topic category\"><button aria-pressed=\"true\">Memory 4</button><button aria-pressed=\"false\">Storage 3</button></div>",
+      "css": ".ds-filters{display:flex;gap:4px}.ds-filters button{font:500 14px var(--font-sans,Arial,sans-serif);min-height:44px;padding:10px 16px;border:0;border-radius:7px;background:transparent;color:#526270;cursor:pointer}.ds-filters button:hover{background:#e9edf2}.ds-filters button[aria-pressed=true]{background:#182733;color:white}.ds-filters button:focus-visible{outline:3px solid #175cd3;outline-offset:4px}"
+    },
+    {
+      "name": "Route navigation",
+      "kind": "nav",
+      "description": "The current page is exposed through aria-current.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><a href=\"/\" aria-current=\"page\">Home</a><a href=\"/topics\">Topic guide</a></nav>",
+      "css": ".ds-nav{display:flex;gap:8px;font:500 14px var(--font-sans,Arial,sans-serif)}.ds-nav a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:10px 14px;border-radius:7px;color:#526270;text-decoration:none}.ds-nav a:hover{background:#f6f7f9;color:#182733}.ds-nav a[aria-current=page]{background:#eaf1fd;color:#174fa7}.ds-nav a:focus-visible{outline:3px solid #175cd3;outline-offset:4px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A clear route into the activity.",
+    "overview": "This describes the implemented trial on trial/impeccable-redesign, replacing the previous monument-style layout. The user requested visual freedom governed by technical quality. These are observed implementation choices, not permanent brand restrictions.",
+    "keyCharacteristics": [
+      "Distinct team and individual paths",
+      "Form-first task layouts",
+      "Shared accessible controls"
+    ],
+    "rules": [],
+    "dos": [
+      "Do preserve existing routes, content facts, validation, privacy text, and API contracts.",
+      "Do check contrast, keyboard focus, narrow layouts, and real error/success states.",
+      "Do label local demo data and keep event status driven by actual configuration."
+    ],
+    "donts": [
+      "Don't use color as the only signal for availability, selection, or validation.",
+      "Don't invent event dates, capacity, registrations, or activity claims.",
+      "Don't treat this trial's visual choices as newly approved permanent brand constraints."
+    ]
+  }
+}

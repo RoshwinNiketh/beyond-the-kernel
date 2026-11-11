@@ -2,215 +2,194 @@ import Image from "next/image";
 import Link from "next/link";
 import { getCatalog } from "@/lib/database";
 import { OpeningStatus, TopicExplorer } from "@/components/catalog";
-import { Reveal } from "@/components/reveal";
 import { Allocator } from "@/components/allocator";
+import { ArrowIcon } from "@/components/icons";
 
 export const dynamic = "force-dynamic";
+
 export default async function Home() {
   const catalog = await getCatalog();
   return (
-    <main id="main">
-      <Reveal />
-      <section className="monument-hero">
-        <div className="hero-top">
-          <p data-reveal>
+    <main id="main" className="home-main">
+      <section className="home-hero" aria-labelledby="home-title">
+        <div className="hero-copy">
+          <h1 id="home-title">
+            Beyond
+            <br />
+            the Kernel.
+          </h1>
+          <p className="hero-description">
             An Operating Systems class activity.
             <br />
-            Build a team. Go beneath the interface.
+            Go beneath the interface. Understand the systems behind everything
+            you run.
           </p>
-          <div data-reveal>
+          <div className="hero-actions">
             <Link prefetch={false} href="/register" className="button">
-              Register team <span aria-hidden="true">↗</span>
+              Register your team <ArrowIcon />
+            </Link>
+            <Link prefetch={false} href="/topics" className="text-link">
+              Explore the topics <ArrowIcon />
             </Link>
           </div>
-        </div>
-        <div className="monument-title">
-          <h1>
-            <span>Beyond</span>
-            <span>the Kernel</span>
-          </h1>
-          <div className="hero-image-insert">
-            <Image
-              src="/images/woven-memory.jpg"
-              alt="The dense copper weave of a magnetic-core memory array"
-              fill
-              priority
-              sizes="(max-width: 700px) 26vw, 27vw"
-            />
-          </div>
-        </div>
-        <div className="hero-bottom">
-          <p>
-            12 topics. 1–5 minds per team.
-            <br />
-            One system, countless decisions.
+          <p className="hero-meta">
+            Units 4 & 5 <span aria-hidden="true">/</span> 12 topics{" "}
+            <span aria-hidden="true">/</span> 1–5 members per team
           </p>
-          <div>
-            <OpeningStatus catalog={catalog} />
+        </div>
+        <aside className="activity-desk" aria-label="Your activity paths">
+          <div className="desk-heading">
+            <span>Your next step</span>
+            <span className="desk-indicator" aria-hidden="true" />
           </div>
-          <a href="#experiment" className="scroll-link">
-            Explore the system <span aria-hidden="true">↓</span>
-          </a>
+          <div className="desk-team">
+            <h2>Working as a team?</h2>
+            <p>
+              Get your people together, save your team key, then claim a topic
+              when selection opens.
+            </p>
+            <OpeningStatus catalog={catalog} />
+            <Link prefetch={false} href="/register-topic" className="text-link">
+              Have a key? Choose your topic <ArrowIcon />
+            </Link>
+          </div>
+          <div className="desk-individual">
+            <h2>A case of your own.</h2>
+            <p>
+              Unit V OS Security. Individual case-study registration is open.
+            </p>
+            <Link prefetch={false} href="/case-studies" className="text-link">
+              Register your case study <ArrowIcon />
+            </Link>
+          </div>
+        </aside>
+      </section>
+
+      <section
+        className="subject-banner"
+        aria-label="The subject behind the activity"
+      >
+        <Image
+          src="/images/woven-memory.jpg"
+          alt="Copper wires threaded through the ferrite cores of a magnetic-core memory array"
+          fill
+          priority
+          sizes="(max-width: 1200px) 100vw, 1200px"
+        />
+        <div className="subject-caption">
+          <p>Memory. Storage. Security.</p>
+          <span>From physical circuits to virtual worlds.</span>
         </div>
       </section>
-      <aside className="case-home-callout">
-        <div>
-          <h2>A case of your own.</h2>
-          <p>
-            Unit V OS Security · Individual case-study registration is open.
-          </p>
+
+      <section
+        className="home-topics section-pad"
+        aria-labelledby="topics-heading"
+      >
+        <div className="section-heading">
+          <div>
+            <h2 id="topics-heading">Find your territory.</h2>
+            <p>
+              Twelve topics from Units 4 and 5. Find the one you want to
+              understand well enough to explain.
+            </p>
+          </div>
+          <Link prefetch={false} href="/topics" className="text-link">
+            View the full guide <ArrowIcon />
+          </Link>
         </div>
-        <Link prefetch={false} href="/case-studies" className="button">
-          Register your case <span aria-hidden="true">↗</span>
-        </Link>
-      </aside>
-      <section id="experiment" className="experiment-section section-pad">
+        <TopicExplorer initial={catalog} compact />
+      </section>
+
+      <section
+        id="experiment"
+        className="experiment-section section-pad"
+        aria-labelledby="experiment-title"
+      >
         <div className="experiment-copy">
-          <h2 data-reveal>
-            Space is
-            <br />a decision.
-          </h2>
-          <p data-reveal>
+          <h2 id="experiment-title">Space is a decision.</h2>
+          <p>
             A process needs five pages. Memory has twelve free frames. So why
             can’t it fit?
           </p>
-          <p data-reveal>
+          <p>
             Meet fragmentation. Try contiguous allocation, then switch to
             paging. Same memory. A different decision.
           </p>
-          <Link
-            prefetch={false}
-            data-reveal
-            className="text-link"
-            href="/topics"
-          >
-            This is one of your twelve topics.
+          <Link prefetch={false} className="text-link" href="/topics">
+            One of your twelve topics <ArrowIcon />
           </Link>
           <small>This experiment is separate from team registration.</small>
         </div>
-        <div data-reveal>
-          <Allocator />
-        </div>
+        <Allocator />
       </section>
-      <section className="territory-section section-pad">
+
+      <section
+        className="participate-section section-pad"
+        aria-labelledby="participate-title"
+      >
         <div className="section-heading">
-          <h2 data-reveal>Choose your territory.</h2>
-          <p data-reveal>
-            Memory. Storage. Security.
-            <br />
-            The systems behind everything you run.
-          </p>
-        </div>
-        <div className="territory-layout">
-          <figure className="topic-plate" data-reveal>
-            <Image
-              src="/images/dec-memory.png"
-              alt="An intricate DEC memory board, an early physical implementation of data storage"
-              width={1920}
-              height={1076}
-              sizes="(max-width: 900px) 100vw, 38vw"
-            />
-            <figcaption>From physical circuits to virtual worlds.</figcaption>
-            <p>
-              Twelve topics, drawn from Units 4 and 5. Find the one you want to
-              understand well enough to explain.
-            </p>
-            <Link
-              prefetch={false}
-              href="/topics"
-              className="button secondary-button"
-            >
-              Explore all topics
-            </Link>
-          </figure>
-          <TopicExplorer initial={catalog} compact />
-        </div>
-      </section>
-      <section className="participate-section section-pad">
-        <div className="section-heading">
-          <h2 data-reveal>Find your place.</h2>
-          <p data-reveal>
-            Get your people together.
-            <br />
-            The rest starts with a key.
-          </p>
-        </div>
-        <div className="journey-layout">
-          <div className="journey-art">
-            <Image
-              data-reveal
-              src="/images/apollo-memory.jpg"
-              alt="An Apollo Guidance Computer memory test board woven with ferrite cores"
-              width={1920}
-              height={2019}
-              sizes="(max-width: 700px) 100vw, 32vw"
-            />
-            <Image
-              data-reveal
-              src="/images/core-memory.jpg"
-              alt="Copper wires running through the loops of a Wagner memory board"
-              width={1920}
-              height={1280}
-              sizes="(max-width: 700px) 45vw, 20vw"
-            />
+          <div>
+            <h2 id="participate-title">From team to topic.</h2>
+            <p>Get your people together. The rest starts with a key.</p>
           </div>
-          <ol className="journey">
-            <li data-reveal>
-              <h3>Assemble.</h3>
-              <p>
-                Register 1–5 members with names and register numbers. The first
-                member is the team leader.
-              </p>
-            </li>
-            <li data-reveal>
-              <h3>Keep the key.</h3>
-              <p>
-                Save your eight-character team key. It’s your pass to topic
-                selection. Keep it within your team.
-              </p>
-            </li>
-            <li data-reveal>
-              <h3>Make your move.</h3>
-              <p>
-                When the portal opens, choose an available topic. You can switch
-                while selection stays open.
-              </p>
-            </li>
-          </ol>
+          <Link prefetch={false} href="/register" className="text-link">
+            Start registration <ArrowIcon />
+          </Link>
         </div>
+        <ol className="journey">
+          <li>
+            <h3>Assemble your team.</h3>
+            <p>
+              Register 1–5 members with names and register numbers. The first
+              member is the team leader.
+            </p>
+          </li>
+          <li>
+            <h3>Keep the key.</h3>
+            <p>
+              Save your eight-character team key. It’s your pass to topic
+              selection. Keep it within your team.
+            </p>
+          </li>
+          <li>
+            <h3>Make your move.</h3>
+            <p>
+              When the portal opens, choose an available topic. You can switch
+              while selection stays open.
+            </p>
+          </li>
+        </ol>
       </section>
-      <section className="faq-section section-pad">
-        <h2 data-reveal>Before you begin.</h2>
+
+      <section className="faq-section section-pad" aria-labelledby="faq-title">
+        <div>
+          <h2 id="faq-title">Before you begin.</h2>
+          <p>A few things worth knowing.</p>
+        </div>
         <div className="faq-list">
-          <details data-reveal>
+          <details>
             <summary>Can I register on my own?</summary>
             <p>
               Yes. Teams can have one to five members. Member 1 is the team
               leader.
             </p>
           </details>
-          <details data-reveal>
+          <details>
             <summary>Can two teams choose the same topic?</summary>
             <p>
               When the organizer sets a topic’s capacity to two, yes. The topic
               guide shows occupied slots against capacity, such as 1/2.
             </p>
           </details>
-          <details data-reveal>
-            <summary>What does content breadth mean?</summary>
-            <p>
-              It measures the amount of material, not marks or difficulty. A
-              breadth of 3 can support two teams exploring different angles.
-            </p>
-          </details>
-          <details data-reveal>
+          <details>
             <summary>Can we change our topic?</summary>
             <p>
               Yes, while the portal is open. Your old topic is released only
               after your new topic is successfully reserved.
             </p>
           </details>
-          <details data-reveal>
+          <details>
             <summary>What if we lose our key?</summary>
             <p>
               Contact the organizer. After verifying your team, they can

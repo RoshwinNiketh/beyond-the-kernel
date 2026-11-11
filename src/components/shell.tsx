@@ -2,9 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useRef, useState } from "react";
+import { ArrowIcon, KernelMark } from "./icons";
 
 export function Header() {
   const path = usePathname();
+  const [menuPath, setMenuPath] = useState<string | null>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const menuOpen = menuPath === path;
   return (
     <header className="site-header">
       <Link
@@ -13,16 +18,46 @@ export function Header() {
         className="wordmark"
         aria-label="Beyond the Kernel home"
       >
-        <span className="brand-mark" aria-hidden="true">
-          bk
-        </span>
-        <span>
-          Beyond
-          <br />
-          the Kernel
-        </span>
+        <KernelMark />
+        <span>Beyond the Kernel</span>
       </Link>
-      <nav aria-label="Main navigation">
+      <button
+        ref={menuButton}
+        type="button"
+        className="menu-toggle"
+        aria-expanded={menuOpen}
+        aria-controls="main-navigation"
+        onClick={() => setMenuPath(menuOpen ? null : path)}
+      >
+        {menuOpen ? "Close menu" : "Menu"}
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          aria-hidden="true"
+        >
+          <path
+            d={menuOpen ? "m6 6 12 12M6 18 18 6" : "M4 7h16M4 12h16M4 17h16"}
+          />
+        </svg>
+      </button>
+      <nav
+        id="main-navigation"
+        aria-label="Main navigation"
+        data-open={menuOpen}
+        onClick={(event) => {
+          if ((event.target as Element).closest("a")) setMenuPath(null);
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            setMenuPath(null);
+            menuButton.current?.focus();
+          }
+        }}
+      >
         <Link
           prefetch={false}
           href="/"
@@ -42,14 +77,14 @@ export function Header() {
           href="/topics"
           aria-current={path === "/topics" ? "page" : undefined}
         >
-          All topics
+          Topic guide
         </Link>
         <Link
           prefetch={false}
           href="/register-topic"
           aria-current={path === "/register-topic" ? "page" : undefined}
         >
-          Register topic
+          Choose topic
         </Link>
         <Link
           prefetch={false}
@@ -69,11 +104,10 @@ export function Footer() {
     <footer className="site-footer">
       <div className="footer-card">
         <div>
-          <p className="footer-title">
-            Think below
-            <br />
-            the surface.
-          </p>
+          <Link prefetch={false} href="/" className="wordmark">
+            <KernelMark />
+            <span>Beyond the Kernel</span>
+          </Link>
           <p>
             An Operating Systems class activity.
             <br />
@@ -82,7 +116,7 @@ export function Footer() {
         </div>
         <div className="footer-links">
           <Link prefetch={false} href="/case-studies">
-            Register your individual case study
+            Individual case studies <ArrowIcon />
           </Link>
           <Link prefetch={false} href="/register">
             Register your team
@@ -95,7 +129,7 @@ export function Footer() {
           </Link>
         </div>
         <div className="footer-bottom">
-          <span>Beyond the Kernel</span>
+          <span>Memory. Storage. Security.</span>
           <span>Built for curious minds.</span>
         </div>
         <details className="credits">
@@ -160,7 +194,6 @@ export function Footer() {
           </p>
         </details>
       </div>
-      <p className="footer-monument">Beyond the Kernel</p>
     </footer>
   );
 }

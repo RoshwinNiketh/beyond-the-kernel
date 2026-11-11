@@ -1,5 +1,33 @@
 # Verification
 
+Latest visual revision (11 November 2026): removed the case-study FAQ/assignment disclosures and their introductory link at the user's request. Applied the light palette globally and rebuilt successfully. Inspected all five main routes at desktop width, plus case studies at 768px and 390px: no contrast findings or page overflow. The existing team forms retain an inspector warning about 14px supporting text; the theme change introduces no new contrast findings. The refreshed case-study page is visible in the in-app browser. Light-theme screenshots are in `test-results/light-theme/` and `test-results/light-page-0/` through `light-page-3/`.
+
+## Individual case-study extension — 11 November 2026
+
+Verified the new `/case-studies` registration → Next.js API → Postgres → public registry flow against the approved implementation plan.
+
+| Check                                                       | Result                                                                                                                                                                                                                    |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm test`                                                  | 12 tests passed, including normalization, advisory similarity, search and all six sorting combinations                                                                                                                    |
+| `npm run test:db`                                           | 17 tests passed, including the new migration, competing claims, duplicate register numbers/titles, organizer corrections, role restrictions and existing team regressions                                                 |
+| `npm run lint`, `npm run typecheck`, `npm run format:check` | Passed                                                                                                                                                                                                                    |
+| `npm run build`                                             | Passed with the standard Turbopack production build after clearing stale generated `.next` artifacts; webpack production build also passed                                                                                |
+| `node tests/case-studies.http.mjs --rate-limit`             | Passed against local demo: validation, Origin/body-size guards, persistence, public response fields, both conflict types, competing reservations, similar-title acceptance, no-store responses and HTTP 429               |
+| `node tests/case-studies.browser.mjs`                       | 26 checks passed: actual browser registration/persistence, exact/similar warnings, advisory continuation, preserved conflict/outage drafts, stale-list recovery, keyboard sorting, search, disclosures and reduced motion |
+| `node tests/case-studies.production.mjs`                    | Passed against the final production build with empty backend credentials: HTTP 503/null registry, writes rejected, local demo disabled, fields editable, no false empty-registry message                                  |
+| Final browser inspection                                    | No horizontal page overflow, contrast findings, headings over two lines or browser exceptions at 1440, 768 and 390px                                                                                                      |
+| Hosted Supabase migration                                   | Applied successfully through the existing Beyond the Kernel dashboard; read-only server-role RPC returned HTTP 200 and an empty registry                                                                                  |
+
+The new browser checks confirmed no mount-time, focus or reconnect API request and exactly one GET for a manual refresh. Successful saves and conflicts refresh the list. Request errors preserve all three entered values. Simulated HTTP 503 failures tested UI recovery; normal registration and duplicate paths used real local Postgres, not mocks. Competing PGlite calls share one connection; concurrent HTTP requests also produced one winner. Unique constraints enforce the hosted database boundary, but hosted multi-connection write races were not exercised with real class records.
+
+Final screenshots and inspector metrics are in the ignored `test-results/case-studies-final/`; populated-registry interaction screenshots are in `test-results/case-studies-browser/`. Local browser verification used the supported webpack dev option after a Turbopack hot-reload loop. No bundler defaults were changed. All 12 synthetic case-study records were removed from the local database; no hosted test registrations were created.
+
+Visual review retained the existing monumental type direction and flat navy/blue fields. The narrow-screen brief was shortened to “Real case. Clear reasoning.” and mobile navigation wraps so every link stays reachable. Final critique: design 8, usability 8, creativity 7, content 9; weighted score 7.9. Remaining tradeoffs are the inherited footer/display type sizes and horizontal scrolling within the real mobile table. The inspector explicitly excludes marketing-only imagery/entrance-motion rules and false eyebrow detections around real controls; remaining warnings are font-size variety, no footage and the intentional table scroller. No stock assets or sample class registrations were introduced.
+
+The database is ready. Website deployment is pending Vercel team reauthorization: the connector returned HTTP 403 for the existing team and supplied a user consent link. No website deployment or Git push has been made for this extension.
+
+## Earlier portal verification
+
 Checked locally on 22 October 2026.
 
 | Check                          | Result                                                             |

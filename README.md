@@ -2,7 +2,17 @@
 
 A class activity portal for Operating Systems Units 4 and 5. Twelve topics, teams of one to five, eight-character team keys, and timed topic selection with configurable capacities.
 
-**Stack:** Next.js App Router, TypeScript, Tailwind CSS, Supabase Postgres and Vercel. The public interface shows counts, never team members or keys.
+**Stack:** Next.js App Router, TypeScript, Tailwind CSS, Supabase Postgres and Vercel. Team activity pages show counts, never team members or keys. The independent individual case-study registry intentionally publishes register number, name and topic.
+
+## Individual OS security case studies
+
+Visit `/case-studies` to register a free-text Unit V case study and browse the public three-column registry. Registration is open immediately, independent of the team-selection schedule. One entry is allowed per register number and per normalized topic title; existing team members can register individually. The page warns about similar wording, but students and the teacher must check conceptual overlap.
+
+Registrations load on entry and through **Refresh registrations**, and refresh after a successful submission or duplicate conflict. There is no polling or focus refresh. Search covers all three columns; every column supports ascending/descending natural sorting, with register number ascending initially.
+
+Before deploying this feature, apply `supabase/migrations/202611110001_case_studies.sql` in the existing Supabase project. Local demo applies it automatically. Correct or remove entries in **Table Editor → case_study_registrations**; normalized title and register-number uniqueness also apply to organizer edits. Names, register numbers and topics are public; internal IDs and timestamps are not exposed. No student login, edit code, report upload or spreadsheet is required.
+
+For request-level checks, start a local demo server on port 3010 and run `node tests/case-studies.http.mjs`. Add `--rate-limit` to verify throttling as the last local test; it consumes the local case-study attempt window. Set `CASE_STUDY_TEST_URL` to use a different loopback port. Both the HTTP and browser scripts refuse to write unless the backend reports local demo mode. Browser checks use the taste skill’s CDP client: set `CASE_STUDY_CDP_CLIENT` to its `scripts/lib/cdp.mjs` path and run `node tests/case-studies.browser.mjs`. After testing, stop the local server and run `node scripts/clean-case-study-smoke.mjs` to remove only these synthetic entries. Run `node tests/case-studies.production.mjs` after a production build to verify unconfigured failure states.
 
 ## Run locally
 
@@ -58,6 +68,7 @@ For additional request-level checks, open selection in local preview and run `no
 - Export teams or members to CSV using Supabase Table Editor. Keys and register numbers are private; do not publish those exports.
 - Lost key: verify the leader and retrieve their team's `team_key`. No email recovery is needed.
 - Member corrections: edit the member row and, for position 1, update the matching leader fields in `teams` as well.
+- Individual case-study corrections: edit `case_study_registrations`. These are separate from team records and intentionally public.
 
 ## Behavior and constraints
 

@@ -53,6 +53,17 @@ export default async function Home() {
           </a>
         </div>
       </section>
+      <aside className="case-home-callout">
+        <div>
+          <h2>A case of your own.</h2>
+          <p>
+            Unit V OS Security · Individual case-study registration is open.
+          </p>
+        </div>
+        <Link prefetch={false} href="/case-studies" className="button">
+          Register your case <span aria-hidden="true">↗</span>
+        </Link>
+      </aside>
       <section id="experiment" className="experiment-section section-pad">
         <div className="experiment-copy">
           <h2 data-reveal>

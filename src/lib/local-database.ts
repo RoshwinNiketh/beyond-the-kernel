@@ -49,12 +49,28 @@ async function connect() {
           ),
         );
       }
+      const caseStudies = await db.query<{ exists: boolean }>(
+        "select exists(select 1 from pg_tables where schemaname='public' and tablename='case_study_registrations')",
+      );
+      if (!caseStudies.rows[0].exists) {
+        await db.exec(
+          await readFile(
+            path.join(
+              process.cwd(),
+              "supabase/migrations/202611110001_case_studies.sql",
+            ),
+            "utf8",
+          ),
+        );
+      }
       return db;
     })();
   return holder.kernelLocalDb;
 }
 const functions: Record<string, string[]> = {
   public_catalog: [],
+  case_study_registry: [],
+  register_case_study: ["p_register_number", "p_name", "p_topic"],
   register_team: ["p_name", "p_key", "p_members"],
   authenticate_team: ["p_key"],
   get_team: ["p_team"],

@@ -2,6 +2,7 @@ import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import topics from "@/data/topics.json";
 import type { Catalog } from "./types";
+import type { CaseStudy, CaseStudyRegistry } from "./case-studies";
 
 export class AppError extends Error {
   constructor(
@@ -48,6 +49,21 @@ export async function rpc<T>(
 function translateError(message: string) {
   const known: [string, string, number][] = [
     [
+      "CASE_STUDY_REGISTER_TAKEN",
+      "This register number already has a case study. Contact the organizer for corrections.",
+      409,
+    ],
+    [
+      "CASE_STUDY_TOPIC_TAKEN",
+      "This topic is already registered. Check the registry and choose a different case.",
+      409,
+    ],
+    [
+      "CASE_STUDY_INVALID",
+      "Check your register number, name and topic before submitting.",
+      400,
+    ],
+    [
       "TEAM_NAME_TAKEN",
       "That team name is already registered. Choose another name.",
       409,
@@ -92,6 +108,17 @@ function translateError(message: string) {
     "We could not reach the registration service. Please try again shortly.",
     503,
   );
+}
+
+export async function getCaseStudyRegistry(): Promise<CaseStudyRegistry> {
+  try {
+    return {
+      registrations: await rpc<CaseStudy[]>("case_study_registry"),
+      source: localMode() ? "local" : "supabase",
+    };
+  } catch {
+    return { registrations: null, source: "unavailable" };
+  }
 }
 
 export async function getCatalog(): Promise<Catalog> {

@@ -32,6 +32,13 @@ export function Header() {
         </Link>
         <Link
           prefetch={false}
+          href="/case-studies"
+          aria-current={path === "/case-studies" ? "page" : undefined}
+        >
+          Case studies
+        </Link>
+        <Link
+          prefetch={false}
           href="/topics"
           aria-current={path === "/topics" ? "page" : undefined}
         >
@@ -74,6 +81,9 @@ export function Footer() {
           </p>
         </div>
         <div className="footer-links">
+          <Link prefetch={false} href="/case-studies">
+            Register your individual case study
+          </Link>
           <Link prefetch={false} href="/register">
             Register your team
           </Link>
@@ -140,11 +150,13 @@ export function Footer() {
           </ul>
           <p>
             Names and register numbers are collected for the class activity and
-            are visible to the organizer. Public pages show topic counts only.
-            Your team key provides team access; share it only with your
-            teammates. A necessary session cookie keeps your team signed in for
-            up to seven days. Contact the organizer for corrections or removal
-            of your registration.
+            are visible to the organizer. Team activity pages show topic counts
+            only. The individual case-study registry publicly displays each
+            student’s name, register number, and chosen topic so classmates can
+            avoid duplication. Your team key provides team access; share it only
+            with your teammates. A necessary session cookie keeps your team
+            signed in for up to seven days. Contact the organizer for
+            corrections or removal of your registration.
           </p>
         </details>
       </div>

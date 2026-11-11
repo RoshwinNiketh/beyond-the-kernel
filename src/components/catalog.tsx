@@ -227,10 +227,7 @@ export function TopicExplorer({
               <td>
                 <strong className="topic-title">{topic.title}</strong>
                 <p>{topic.coverage.join(" · ")}</p>
-                <span className="breadth">
-                  {topic.category} topic · Breadth {topic.weightage}/3 (
-                  {topic.weightage === 3 ? "broad" : "moderate"} coverage)
-                </span>
+                <span className="topic-category">{topic.category} topic</span>
               </td>
               <td>
                 <SlotCount topic={topic} />

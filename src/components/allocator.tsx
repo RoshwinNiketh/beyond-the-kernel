@@ -89,16 +89,18 @@ export function Allocator() {
             Paging
           </button>
         </div>
-        <label className="process-size">
+        <label className="process-size" htmlFor="process-size">
           Process size{" "}
-          <output>
+          <output htmlFor="process-size">
             {size} {size === 1 ? "page" : "pages"}
           </output>
           <input
+            id="process-size"
             type="range"
             min={1}
             max={5}
             value={size}
+            aria-valuetext={`${size} ${size === 1 ? "page" : "pages"}`}
             onChange={(e) => {
               setSize(Number(e.target.value));
               setAllocated([]);

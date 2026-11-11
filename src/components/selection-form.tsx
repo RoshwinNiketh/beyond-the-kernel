@@ -244,9 +244,7 @@ export function SelectionForm({ initial }: { initial: Catalog }) {
                       <div>
                         <h3>{topic.title}</h3>
                         <p>{topic.coverage.join(" · ")}</p>
-                        <span className="breadth">
-                          {topic.category} / Content breadth {topic.weightage}/3
-                        </span>
+                        <span className="topic-category">{topic.category}</span>
                       </div>
                       <SlotCount topic={topic} />
                     </label>
